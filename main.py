@@ -10,7 +10,11 @@ LINE = "Five stars. My alarm clock's snooze button has forgiven more mornings th
 
 def main():
     line = LINE.strip()
-    if not line or len(line) > 140 or "\n" in line:
+    # Gate: one line, 1-140 chars, no newlines or control characters.
+    if not line or len(line) > 140:
+        sys.stderr.write("invalid entry line\n")
+        return 1
+    if any(ord(ch) < 32 for ch in line):
         sys.stderr.write("invalid entry line\n")
         return 1
     os.makedirs("/output", exist_ok=True)
